@@ -1,0 +1,45 @@
+
+version: 2
+
+sources:
+  - name: landing
+    description: >
+      Insurance source data replicated from Neon PostgreSQL
+      into Snowflake by Fivetran for the CNA National mock
+      development environment.
+
+    database: FIVETRAN
+    schema: MOCK_PUBLIC
+
+    tables:
+      - name: addresses
+      - name: adjusters
+      - name: agencies
+      - name: agents
+      - name: beneficiaries
+      - name: branches
+      - name: claims
+      - name: claim_assessments
+      - name: claim_documents
+      - name: claim_payments
+      - name: commissions
+      - name: companies
+      - name: customers
+      - name: customer_support_tickets
+      - name: documents
+      - name: invoices
+      - name: medical_providers
+      - name: medical_treatments
+      - name: payments
+      - name: policies
+      - name: policy_categories
+      - name: policy_plans
+      - name: policy_riders
+      - name: properties
+      - name: reinsurance_claims
+      - name: reinsurance_companies
+      - name: reinsurance_contracts
+      - name: renewals
+      - name: underwriters
+      - name: underwriting_assessments
+      - name: vehicles

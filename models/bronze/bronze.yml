@@ -1,0 +1,19 @@
+
+version: 2
+
+models:
+  - name: brz_customers
+    description: >
+      Source-aligned customer records with
+      virtual quarantine indicators.
+
+    columns:
+      - name: is_quarantined
+        description: >
+          True when a record fails a data quality rule.
+        data_tests:
+          - not_null
+
+      - name: quarantine_failure_reason
+        description: >
+          Reasons why the record has been quarantined.
