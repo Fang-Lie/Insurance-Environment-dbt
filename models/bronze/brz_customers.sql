@@ -4,4 +4,7 @@
     alias='CUSTOMERS'
 ) }}
 
-{{ quarantine_base('customers') }}
+{{ quarantine_base(
+    'customers',
+    customer_quarantine_rules()
+) }}
