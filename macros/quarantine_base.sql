@@ -1,5 +1,5 @@
 
-{% macro quarantine_base(table_name) %}
+{% macro quarantine_base(table_name, extra_rules=[], input_relation=none) %}
 
 WITH source_data AS (
 
@@ -9,7 +9,12 @@ WITH source_data AS (
             PARTITION BY ID
         ) AS _dq_id_count
 
-    FROM {{ source('landing', table_name) }}
+    FROM
+        {% if input_relation is none %}
+            {{ source('landing', table_name) }}
+        {% else %}
+            {{ input_relation }}
+        {% endif %}
 
 ),
 
@@ -21,17 +26,30 @@ validated AS (
         NULLIF(
             ARRAY_TO_STRING(
                 ARRAY_CONSTRUCT_COMPACT(
+
                     IFF(
                         ID IS NULL,
                         'NULL_PRIMARY_KEY',
                         NULL
                     ),
+
                     IFF(
                         ID IS NOT NULL
                         AND _dq_id_count > 1,
                         'DUPLICATE_PRIMARY_KEY',
                         NULL
                     )
+
+                    {% for rule in extra_rules %}
+
+                    , IFF(
+                        {{ rule['condition'] }},
+                        '{{ rule["reason"] }}',
+                        NULL
+                    )
+
+                    {% endfor %}
+
                 ),
                 '; '
             ),

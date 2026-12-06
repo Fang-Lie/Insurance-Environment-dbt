@@ -1,0 +1,8 @@
+id,first_name,last_name,email,date_of_birth
+900001,John,Smith,john@example.com,1985-05-10
+900002,Sarah,Jones,sarah@example.com,1990-08-15
+900002,Sarah,Jones,sarah@example.com,1990-08-15
+,Michael,Brown,michael@example.com,1988-03-20
+900003,David,Wilson,invalid-email,1975-06-12
+900004,Emma,Davis,emma@example.com,2099-01-01
+900005,James,Taylor,invalid-email,2099-02-15
