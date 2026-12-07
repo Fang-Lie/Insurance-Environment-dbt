@@ -20,3 +20,27 @@ models:
         data_tests:
           - unique
           - not_null
+
+
+  - name: dim_date
+    description: >
+      Conformed calendar date dimension shared
+      across insurance business processes.
+      Grain: one row per calendar day.
+
+    columns:
+      - name: date_sk
+        description: Integer date key in YYYYMMDD format.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: full_date
+        description: Calendar date.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: is_weekend
+        data_tests:
+          - not_null
