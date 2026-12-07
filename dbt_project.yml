@@ -18,6 +18,7 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
+
 models:
   cna_national_mock:
 
@@ -30,7 +31,7 @@ models:
     silver_clean:
       +database: SILVER_CLEAN_DEV
       +schema: SILVER_CLEAN
-      +materialized: table
+      +materialized: view
       +tags: ["silver_clean"]
 
     silver_dw:
