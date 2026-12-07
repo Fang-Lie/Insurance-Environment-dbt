@@ -188,3 +188,48 @@ models:
         data_tests:
           - unique
           - not_null
+
+  - name: dim_agency
+    description: >
+      Conformed insurance agency dimension.
+      Grain: one row per non-deleted agency.
+      SCD Type 1 implementation.
+
+    columns:
+      - name: agency_sk
+        description: Agency surrogate key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: agency_id
+        description: Source agency business key.
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_branch
+    description: >
+      Conformed organizational branch dimension
+      integrating branch and agency attributes.
+      Grain: one row per non-deleted branch.
+      SCD Type 1 implementation.
+
+    columns:
+      - name: branch_sk
+        description: Branch surrogate key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: branch_id
+        description: Source branch business key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: agency_id
+        description: Associated agency business key.
+
+      - name: agency_name
+        description: Associated agency name.
