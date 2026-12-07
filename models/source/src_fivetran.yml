@@ -1,0 +1,14 @@
+
+version: 2
+
+sources:
+  - name: fivetran
+    database: FIVETRAN
+    schema: MOCK_PUBLIC
+
+    tables:
+      - name: customers
+      - name: addresses
+      - name: adjusters
+      - name: agencies
+      - name: agents
