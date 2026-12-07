@@ -252,3 +252,22 @@ models:
         data_tests:
           - unique
           - not_null
+
+  - name: dim_adjuster
+    description: >
+      Conformed insurance claims adjuster dimension.
+      Grain: one row per non-deleted adjuster.
+      SCD Type 1 implementation.
+
+    columns:
+      - name: adjuster_sk
+        description: Adjuster surrogate key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: adjuster_id
+        description: Source adjuster business key.
+        data_tests:
+          - unique
+          - not_null
