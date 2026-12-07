@@ -137,3 +137,35 @@ models:
         data_tests:
           - unique
           - not_null
+
+  - name: dim_vehicle
+    description: >
+      Conformed vehicle dimension for automotive
+      insurance and vehicle service contract analytics.
+      Grain: one row per non-deleted vehicle.
+      SCD Type 1 implementation.
+
+    columns:
+      - name: vehicle_sk
+        description: Vehicle surrogate key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: vehicle_id
+        description: Source vehicle business key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: vin
+        description: Vehicle identification number.
+
+      - name: make
+        description: Vehicle manufacturer.
+
+      - name: model
+        description: Vehicle model.
+
+      - name: model_year
+        description: Vehicle model year.
