@@ -1,0 +1,11 @@
+SELECT
+    AGENT_ID,
+    COUNT(*) AS CURRENT_RECORD_COUNT
+
+FROM {{ ref('dim_agent_scd2') }}
+
+WHERE IS_CURRENT = TRUE
+
+GROUP BY AGENT_ID
+
+HAVING COUNT(*) > 1

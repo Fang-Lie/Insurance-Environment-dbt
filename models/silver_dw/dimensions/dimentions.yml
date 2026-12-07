@@ -311,3 +311,38 @@ models:
         data_tests:
           - unique
           - not_null
+
+  - name: dim_agent_scd2
+    description: >
+      Historical insurance agent dimension.
+      Grain: one row per historical agent version.
+      SCD Type 2 implementation.
+
+    columns:
+      - name: agent_version_sk
+        description: Unique historical version key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: agent_sk
+        description: Stable agent identity key.
+        data_tests:
+          - not_null
+
+      - name: agent_id
+        description: Source agent business key.
+        data_tests:
+          - not_null
+
+      - name: effective_from
+        data_tests:
+          - not_null
+
+      - name: is_current
+        data_tests:
+          - not_null
+
+      - name: is_deleted
+        data_tests:
+          - not_null
