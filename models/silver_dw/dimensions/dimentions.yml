@@ -271,3 +271,23 @@ models:
         data_tests:
           - unique
           - not_null
+
+  - name: dim_underwriter
+    description: >
+      Conformed insurance underwriter dimension.
+      Supports underwriting assessments and risk analytics.
+      Grain: one row per non-deleted underwriter.
+      SCD Type 1 implementation.
+
+    columns:
+      - name: underwriter_sk
+        description: Underwriter surrogate key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: underwriter_id
+        description: Source underwriter business key.
+        data_tests:
+          - unique
+          - not_null
