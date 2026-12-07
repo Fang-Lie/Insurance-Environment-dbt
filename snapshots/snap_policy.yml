@@ -1,0 +1,24 @@
+version: 2
+
+snapshots:
+  - name: snap_policy
+    relation: ref('slv_clean_policies')
+    config:
+      database: SILVER_DW_DEV
+      schema: SILVER_DW
+      alias: SNAP_POLICY
+      unique_key: ID
+      strategy: check
+      hard_deletes: ignore
+      tags: [silver_dw, scd2]
+      check_cols:
+        - COVERAGE
+        - END_DATE
+        - NUMBER
+        - PREMIUM
+        - AGENT_ID
+        - CUSTOMER_ID
+        - PLAN_ID
+        - START_DATE
+        - STATUS
+        - _FIVETRAN_DELETED

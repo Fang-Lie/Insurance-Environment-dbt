@@ -1,0 +1,22 @@
+version: 2
+
+snapshots:
+  - name: snap_agent
+    relation: ref('slv_clean_agents')
+    config:
+      database: SILVER_DW_DEV
+      schema: SILVER_DW
+      alias: SNAP_AGENT
+      unique_key: ID
+      strategy: check
+      hard_deletes: ignore
+      tags: [silver_dw, scd2]
+      check_cols:
+        - BRANCH_ID
+        - PHONE
+        - LAST_NAME
+        - HIRE_DATE
+        - FIRST_NAME
+        - EMAIL
+        - LICENSE_NUMBER
+        - _FIVETRAN_DELETED
