@@ -91,3 +91,49 @@ models:
 
       - name: company_name
         description: Standardized company name.
+
+  - name: dim_product
+    description: >
+      Conformed insurance product dimension
+      integrating policy plans and categories.
+      Grain: one row per active policy plan.
+      SCD Type 1 implementation.
+
+    columns:
+      - name: product_sk
+        description: Product surrogate key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_id
+        description: Source policy plan business key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_name
+        description: Insurance product name.
+
+      - name: category_id
+        description: Policy category business key.
+
+      - name: category_name
+        description: Policy category name.
+
+  - name: dim_policy
+    description: >
+      Conformed insurance policy dimension.
+      Grain: one row per non-deleted policy.
+      SCD Type 1 implementation.
+
+    columns:
+      - name: policy_sk
+        data_tests:
+          - unique
+          - not_null
+
+      - name: policy_id
+        data_tests:
+          - unique
+          - not_null
