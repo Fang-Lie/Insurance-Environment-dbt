@@ -1,0 +1,34 @@
+
+version: 2
+
+snapshots:
+  - name: snap_customer
+    relation: ref('slv_clean_customers')
+
+    description: >
+      Tracks historical changes to customer
+      business attributes using SCD Type 2.
+
+    config:
+      database: SILVER_DW_DEV
+      schema: SILVER_DW
+      alias: SNAP_CUSTOMER
+
+      unique_key: ID
+      strategy: check
+
+      check_cols:
+        - FIRST_NAME
+        - LAST_NAME
+        - GENDER
+        - EMAIL
+        - PHONE
+        - DATE_OF_BIRTH
+        - ADDRESS_ID
+        - _FIVETRAN_DELETED
+
+      hard_deletes: ignore
+
+      tags:
+        - silver_dw
+        - scd2
