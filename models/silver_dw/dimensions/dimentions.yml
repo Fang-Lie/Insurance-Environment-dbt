@@ -233,3 +233,22 @@ models:
 
       - name: agency_name
         description: Associated agency name.
+
+  - name: dim_property
+    description: >
+      Conformed insured property dimension.
+      Grain: one row per non-deleted property.
+      SCD Type 1 implementation.
+
+    columns:
+      - name: property_sk
+        description: Property surrogate key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: property_id
+        description: Source property business key.
+        data_tests:
+          - unique
+          - not_null
