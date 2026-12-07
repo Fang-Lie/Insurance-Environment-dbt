@@ -120,3 +120,20 @@ models:
 
       - name: category_name
         description: Policy category name.
+
+  - name: dim_policy
+    description: >
+      Conformed insurance policy dimension.
+      Grain: one row per non-deleted policy.
+      SCD Type 1 implementation.
+
+    columns:
+      - name: policy_sk
+        data_tests:
+          - unique
+          - not_null
+
+      - name: policy_id
+        data_tests:
+          - unique
+          - not_null
