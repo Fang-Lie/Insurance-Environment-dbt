@@ -1,0 +1,12 @@
+
+SELECT
+    CUSTOMER_ID,
+    COUNT(*) AS CURRENT_RECORD_COUNT
+
+FROM {{ ref('dim_customer_scd2') }}
+
+WHERE IS_CURRENT = TRUE
+
+GROUP BY CUSTOMER_ID
+
+HAVING COUNT(*) > 1
