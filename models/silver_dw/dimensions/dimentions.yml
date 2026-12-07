@@ -169,3 +169,22 @@ models:
 
       - name: model_year
         description: Vehicle model year.
+
+  - name: dim_address
+    description: >
+      Conformed geographical address dimension.
+      Grain: one row per non-deleted address.
+      SCD Type 1 implementation.
+
+    columns:
+      - name: address_sk
+        description: Address surrogate key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: address_id
+        description: Source address business key.
+        data_tests:
+          - unique
+          - not_null
