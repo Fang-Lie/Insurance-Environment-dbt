@@ -4,19 +4,19 @@ version: 2
 models:
   - name: dim_customer
     description: >
-      Conformed customer dimension for the
-      CNA National mock dimensional warehouse.
+      Conformed customer dimension.
       Grain: one row per active customer.
+      SCD Type 1 implementation.
 
     columns:
       - name: customer_sk
-        description: Customer surrogate key
+        description: Customer surrogate key.
         data_tests:
           - unique
           - not_null
 
       - name: customer_id
-        description: Source customer business key
+        description: Customer business key.
         data_tests:
           - unique
           - not_null
