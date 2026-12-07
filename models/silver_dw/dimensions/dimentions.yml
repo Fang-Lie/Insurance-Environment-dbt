@@ -21,7 +21,6 @@ models:
           - unique
           - not_null
 
-
   - name: dim_date
     description: >
       Conformed calendar date dimension shared
@@ -44,3 +43,51 @@ models:
       - name: is_weekend
         data_tests:
           - not_null
+
+  - name: dim_agent
+    description: >
+      Conformed agent dimension integrating agent,
+      branch and agency attributes.
+      Grain: one row per active agent.
+      SCD Type 1 implementation.
+
+    columns:
+      - name: agent_sk
+        description: Agent surrogate key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: agent_id
+        description: Source agent business key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: branch_id
+        description: Associated branch business key.
+
+      - name: agency_id
+        description: Associated agency business key.
+
+  - name: dim_company
+    description: >
+      Conformed insurance company dimension.
+      Grain: one row per active company.
+      SCD Type 1 implementation.
+
+    columns:
+      - name: company_sk
+        description: Company surrogate key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: Source company business key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_name
+        description: Standardized company name.
